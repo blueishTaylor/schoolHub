@@ -136,21 +136,7 @@ async function showSection(section) {
         `;
         await displayTeams("podcast");
 
-    } else if(section === 'videos') {
-        view.innerHTML = `
-            <div class="section-intro">
-                <h2>Tour Guide Videos: Discover Chile 🇨🇱🗺️</h2>
-                <p>Welcome to the 8th-grade Tour Guide Video section! Working in teams, our students chose a place in Chile and created a video to introduce it to visitors.</p>
-                <p>In their videos, students share essential information about their chosen destination, explain what visitors can see and do there, and share their own experiences when they have visited the place.</p>
-                <p>They also share their opinions about the destination and explain whether they would recommend visiting it. Explore their videos, discover new places in Chile, and leave your feedback in the comments!</p>
-            </div>
-            <div class="products-container">
-                <p class="placeholder-text">Student videos will appear here soon.</p>
-            </div>
-        `;
-        await displayTeams("video");
-    }
-}
+    }}
 
 function mostrarMensaje(icono, titulo, texto){
     messageIcon.textContent = icono;
@@ -264,8 +250,6 @@ function abrirVistaAmpliada(team){
 
     if(!team.file_url){
         expandedMedia.innerHTML = `<p>Contenido próximamente 🚧</p>`;
-    } else if(team.product_type === "video"){
-        expandedMedia.innerHTML = `<video src="${team.file_url}" controls></video>`;
     } else if(team.product_type === "podcast"){
         expandedMedia.innerHTML = `
         <audio 
